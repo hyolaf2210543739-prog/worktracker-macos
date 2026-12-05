@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+._*
+
+# Swift Package Manager / Xcode
+.build/
+.swiftpm/
+Package.resolved
+*.xcodeproj/xcuserdata/
+xcuserdata/
+DerivedData/
+
+# 构建产物
+*.app
+dist/
+build/
+
+# 本机运行时数据与凭据（绝不入库）
+*.db
+*.db-wal
+*.db-shm
+*.log
+.secret_key
+.video_token_secret
+.env
+credentials.aes256
+auto-unlock.material
+Support/
