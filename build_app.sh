@@ -142,7 +142,14 @@ if security find-identity -p codesigning 2>/dev/null | grep -qi "${SIGN_IDENTITY
     codesign -dv "$APP" 2>&1 | grep -E "Identifier|Signature" || true
 else
     echo "⚠ 未找到固定签名证书，指纹：${SIGN_IDENTITY}"
-    echo "   本机首次 / 换机后需先导入该证书，否则每次升级都会重新请求权限"
+    echo "   改用 ad-hoc 签名：本机可直接运行；换机后首次打开需在「系统设置 → 隐私与安全性」放行，"
+    echo "   或执行 xattr -dr com.apple.quarantine \"$APP\""
+    codesign --force --deep --sign - "$APP"
+    if ! codesign --verify --deep --strict "$APP" 2>/dev/null; then
+        echo "❌ ad-hoc 签名校验失败：$APP"
+        exit 1
+    fi
+    echo "✓ 已 ad-hoc 签名并通过校验"
 fi
 
 echo ""
