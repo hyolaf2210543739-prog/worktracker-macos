@@ -61,6 +61,8 @@ Vendor/AltSign/               IPA 签名（第三方，见下方许可）
 Vendor/MacSigningADI/         本机签名认证组件（构建时自行拉取 Unicorn 源码）
 idevice/                      设备检测与安装工具（第三方二进制）
 parse_excel*                  私教 Excel 解析器：二进制 + 可重建源码
+licenses/                     第三方许可全文
+LICENSE                       原创代码的 Unlicense
 AppIcon.appiconset/           应用图标
 build_app.sh                  打包脚本
 ```
@@ -78,7 +80,9 @@ build_app.sh                  打包脚本
 
 ## 许可
 
-本仓库暂未声明开源许可证。在补充 `LICENSE` 之前，默认保留所有权利。
+原创代码采用 **[Unlicense](LICENSE)（公有领域）**：随便用、随便改、随便商用，不需要署名，也不需要保留任何声明。
+
+第三方组件（`Vendor/`、`idevice/`、`parse_excel`）保留各自上游许可，其中 **ldid 为 AGPL-3.0、Unicorn/ideviceinstaller 为 GPL-2.0**，且被静态编入最终 app。因此**分发二进制时仍需履行这些 copyleft 义务**。完整清单与许可全文见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与 `licenses/`。
 
 ---
 
